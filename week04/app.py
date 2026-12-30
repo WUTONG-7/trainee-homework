@@ -34,6 +34,22 @@ def get_todos():
     return jsonify(res)
 
 
+# 2. POST /todos: 新增待办，校验格式
+@app.route("/todos", methods=["POST"])
+def add_todo():
+    data = request.get_json()
+    # 没有 json、缺少 content 字段 -> 400
+    if not data or "content" not in data or not isinstance(data["content"], str):
+        return jsonify({"error": "bad request, need content string"}), 400
+    db = get_db()
+    cur = db.cursor()
+    cur.execute("INSERT INTO todos (content) VALUES (?)", (data["content"],))
+    db.commit()
+    new_id = cur.lastrowid
+    db.close()
+    return jsonify({"id": new_id, "content": data["content"]}), 201
+
+
 if __name__ == "__main__":
     init_db()
     app.run(host="0.0.0.0", port=5000, debug=True)
