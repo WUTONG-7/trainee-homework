@@ -1,0 +1,20 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# SQLite 数据库（运行时自动生成）
+*.db
+*.sqlite
+*.sqlite3
+
+# 日志
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
