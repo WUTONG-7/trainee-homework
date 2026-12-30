@@ -77,7 +77,7 @@ curl 调用示例
 curl -X POST -H "Content-Type: application/json" -d '{"content": "买牛奶"}' http://127.0.0.1:5000/todos
 
 
-返回示例：
+返回：
 
 {
   "content": "买牛奶",
