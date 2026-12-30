@@ -24,11 +24,19 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
-# 1. GET /todos: 返回全部待办
+# 1. GET /todos: 全部待办；带 ?q=xxx 则过滤
 @app.route("/todos", methods=["GET"])
 def get_todos():
+    q = request.args.get("q")
     db = get_db()
-    rows = db.execute("SELECT * FROM todos").fetchall()
+    if q is not None:
+        rows = db.execute("SELECT * FROM todos WHERE content LIKE ?", (f"%{q}%",)).fetchall()
+        # 有 q 但是没有匹配结果，返回 404
+        if len(rows) == 0:
+            db.close()
+            return jsonify({"error": "not found"}), 404
+    else:
+        rows = db.execute("SELECT * FROM todos").fetchall()
     db.close()
     res = [dict(row) for row in rows]
     return jsonify(res)
